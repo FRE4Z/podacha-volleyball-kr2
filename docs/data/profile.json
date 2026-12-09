@@ -1,0 +1,36 @@
+{
+  "program": {
+    "name": "Технологии анализа данных в бизнесе",
+    "description": "Четырёхлетний бакалавриат Высшей школы бизнеса НИУ ВШЭ. Студенты учатся работать с данными, применять машинное обучение и искусственный интеллект для решения бизнес-задач. В подготовке участвуют эксперты Газпромбанка.",
+    "url": "https://www.hse.ru/ba/dat/"
+  },
+  "student": {
+    "role": "Студент НИУ ВШЭ",
+    "name": "Гаврилов Сергей Андреевич",
+    "email": "sagavrilov@edu.hse.ru",
+    "image": "images/ball.png",
+    "imageAlt": "Волейбольный мяч",
+    "works": [
+      { "label": "Контрольная работа № 1", "href": "kr-1/index.html" },
+      { "label": "Контрольная работа № 2", "href": "index.html" }
+    ]
+  },
+  "staff": [
+    {
+      "role": "Академический руководитель",
+      "name": "Макрушин Сергей Вячеславович",
+      "email": "SVMakrushin@fa.ru",
+      "emailNote": "адрес из научной публикации",
+      "emailSource": "https://journals.eco-vector.com/2313-223X/article/download/529855/128454#page=9",
+      "image": "images/makrushin.jpg",
+      "url": "https://www.hse.ru/org/persons/959493505/"
+    },
+    {
+      "role": "Менеджер программы",
+      "name": "Имангулов Руслан Ринатович",
+      "email": "rimangulov@hse.ru",
+      "image": "images/imangulov.jpg",
+      "url": "https://www.hse.ru/org/persons/208252993/"
+    }
+  ]
+}

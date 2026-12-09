@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Страницы паспорта - Подача</title>
+</head>
+<body>
+  <header>
+    <div>
+      <a href="index.html"><img src="images/ball.png" width="32" height="32" ></a>
+      <a href="index.html" aria-label="Подача - на главную">ПОДАЧА</a>
+    </div>
+    <nav aria-label="Основная навигация">
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="rules.html">Правила</a></li>
+      <li><a href="positions.html">Позиции</a></li>
+      <li><a href="history.html">История</a></li>
+      <li><a href="training.html">Тренировки</a></li>
+      <li><a href="equipment.html">Инвентарь</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+      <li><a href="dom-read.html" aria-current="page"><strong>DOM: чтение</strong></a></li>
+      <li><a href="dom-change.html">DOM: изменение</a></li>
+      <li><a href="algorithm.html">Алгоритм</a></li>
+      <li><a href="rules.html#court">Площадка</a></li>
+      <li><a href="https://www.fivb.com/volleyball/the-game/official-volleyball-rules/" target="_blank">Правила FIVB</a></li>
+    </ul>
+  </nav>
+  </header>
+  <main id="top">
+    <h1>Страницы паспорта</h1>
+
+    <div aria-label="Учебный макет страниц 2 и 3">
+      <section aria-labelledby="passport-main-title">
+        <h2 id="passport-main-title">Страница 2 · Основные сведения</h2>
+        <p>Фамилия: <strong id="passport-surname">Иванов</strong></p>
+        <p>Имя: <strong id="passport-first-name">Алексей</strong></p>
+        <p>Год рождения: <strong id="passport-birth-year">2000</strong></p>
+        <p>Место рождения: <strong>Учебный пример</strong></p>
+      </section>
+      <section aria-labelledby="passport-address-title">
+        <h2 id="passport-address-title">Страница 3 · Дополнительные сведения</h2>
+        <p>Пол: <strong>Мужской (пример)</strong></p>
+        <p>Дата выдачи: <strong>01.01.2024</strong></p>
+        <p>Кем выдан: <strong>МФЦ</strong></p>
+      </section>
+    </div>
+
+    <section>
+      <h2>Чтение данных из DOM</h2>
+      <p>Эти выражения можно выполнить в консоли браузера.</p>
+      <pre><code>document.getElementById('passport-surname').textContent // Иванов
+document.getElementById('passport-first-name').textContent // Алексей
+document.getElementById('passport-birth-year').textContent // 2000</code></pre>
+    </section>
+  </main>
+</body>
+</html>
