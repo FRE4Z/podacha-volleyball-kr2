@@ -1,43 +1,38 @@
-import { fillFields, loadData } from "./data.js";
-
-const categories = {
-  control: "Контроль мяча",
-  serve: "Подача",
-  team: "Командная игра",
-};
-
-const filters = document.querySelector("#exercise-filters");
-const status = document.querySelector("#exercise-status");
 const list = document.querySelector("#exercise-list");
 const template = document.querySelector("#exercise-template");
-const buttons = [...filters.querySelectorAll("button")];
+const statusMessage = document.querySelector("#exercise-status");
+const category = document.querySelector("#category");
 
-try {
-  const exercises = await loadData("exercises");
-  renderExercises("all");
-  filters.hidden = false;
+async function loadExercises() {
+  try {
+    const response = await fetch("data/exercises.json");
+    if (!response.ok) throw new Error("Ошибка загрузки упражнений");
 
-  filters.addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-category]");
-    if (button) renderExercises(button.dataset.category);
-  });
+    const exercises = await response.json();
 
-  function renderExercises(category) {
-    for (const button of buttons) {
-      button.setAttribute("aria-pressed", String(button.dataset.category === category));
+    // Для каждого упражнения создаём карточку из HTML-шаблона.
+    for (const exercise of exercises) {
+      const card = template.content.firstElementChild.cloneNode(true);
+      card.dataset.category = exercise.category;
+      card.querySelector("h3").textContent = exercise.title;
+      card.querySelector(".duration").textContent = exercise.duration;
+      card.querySelector(".instructions").textContent = exercise.instructions;
+      card.querySelector(".goal").textContent = exercise.goal;
+      list.append(card);
     }
 
-    const matches = exercises.filter((exercise) => category === "all" || exercise.category === category);
-    const cards = matches.map((exercise) => {
-      const card = template.content.cloneNode(true);
-      fillFields(card, { ...exercise, category: categories[exercise.category] });
-      return card;
-    });
-
-    list.replaceChildren(...cards);
-    status.textContent = `Показано упражнений — ${matches.length} из ${exercises.length}.`;
+    document.querySelector("#exercise-filter").hidden = false;
+    statusMessage.hidden = true;
+  } catch (error) {
+    statusMessage.textContent = "Не удалось загрузить упражнения.";
+    console.error(error);
   }
-} catch (error) {
-  status.textContent = "Не удалось загрузить упражнения. Обновите страницу и попробуйте ещё раз.";
-  console.error(error);
 }
+
+category.addEventListener("change", () => {
+  for (const card of list.children) {
+    card.hidden = category.value !== "all" && card.dataset.category !== category.value;
+  }
+});
+
+loadExercises();

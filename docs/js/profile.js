@@ -1,68 +1,58 @@
-import { fillFields, loadData } from "./data.js";
+const statusMessage = document.querySelector("#profile-status");
 
-const status = document.querySelector("#profile-status");
-const programCard = document.querySelector("#program-card");
-const studentCard = document.querySelector("#student-card");
-const staffCards = document.querySelector("#staff-cards");
-const template = document.querySelector("#person-template");
+function showPerson(cardId, person) {
+  const card = document.getElementById(cardId);
+  card.querySelector(".person-name").textContent = person.name;
+  card.querySelector(".person-role").textContent = person.role;
 
-function createLink(label, href) {
-  const link = document.createElement("a");
-  link.className = "text-link";
-  link.href = href;
-  link.textContent = label;
-  return link;
-}
+  const photo = card.querySelector("img");
+  photo.src = person.image;
+  photo.alt = person.imageAlt || person.name;
 
-function renderPerson(person) {
-  const card = template.content.cloneNode(true);
-  fillFields(card, person);
+  const emailLink = card.querySelector(".email");
+  emailLink.href = "mailto:" + person.email;
+  emailLink.textContent = person.email;
 
-  const image = card.querySelector("img");
-  const photoNote = card.querySelector(".profile-photo span");
-  if (person.image) {
-    image.alt = person.imageAlt ?? person.name;
-    image.addEventListener("error", () => {
-      image.hidden = true;
-      photoNote.hidden = false;
-      photoNote.textContent = "Фото не загрузилось";
-    });
-    photoNote.hidden = true;
-    image.hidden = false;
-    image.src = person.image;
+  const profileLink = card.querySelector(".profile-link");
+  if (profileLink) {
+    profileLink.href = person.url;
   }
+}
 
-  const links = [[person.email, `mailto:${person.email}`]];
-  if (person.url) links.push(["Профиль на сайте ВШЭ", person.url]);
-  for (const { label, href } of person.works ?? []) links.push([label, href]);
+async function loadProfile() {
+  try {
+    const response = await fetch("data/profile.json");
+    if (!response.ok) throw new Error("Ошибка загрузки сведений");
 
-  const items = links.map(([label, href]) => {
-    const item = document.createElement("li");
-    item.append(createLink(label, href));
-    return item;
-  });
-  if (person.emailSource) {
-    const note = createLink(person.emailNote, person.emailSource);
-    note.classList.add("email-source");
-    items[0].append(" ", note);
+    const data = await response.json();
+    document.querySelector("#program-name").textContent = data.program.name;
+    document.querySelector("#program-description").textContent = data.program.description;
+    document.querySelector("#program-link").href = data.program.url;
+
+    const [director, manager] = data.staff;
+    showPerson("student-card", data.student);
+    showPerson("director-card", director);
+    showPerson("manager-card", manager);
+    document.querySelector("#email-source").href = director.emailSource;
+
+    const works = document.querySelector("#works");
+    for (const work of data.student.works) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = work.href;
+      link.textContent = work.label;
+      item.append(link);
+      works.append(item);
+    }
+
+    for (const section of document.querySelectorAll("main section")) {
+      section.hidden = false;
+    }
+    statusMessage.hidden = true;
+  } catch (error) {
+    statusMessage.textContent = "Не удалось загрузить сведения о проекте.";
+    console.error(error);
   }
-  card.querySelector(".profile-links").append(...items);
-  return card;
 }
 
-try {
-  const { program, student, staff } = await loadData("profile");
-  const title = document.createElement("h3");
-  title.textContent = program.name;
-  const description = document.createElement("p");
-  description.textContent = program.description;
-  const source = document.createElement("p");
-  source.append(createLink("Сайт образовательной программы", program.url));
-  programCard.replaceChildren(title, description, source);
-  studentCard.replaceChildren(renderPerson(student));
-  staffCards.replaceChildren(...staff.map(renderPerson));
-  status.hidden = true;
-} catch (error) {
-  status.textContent = "Не удалось загрузить данные. Обновите страницу и попробуйте ещё раз.";
-  console.error(error);
-}
+loadProfile();

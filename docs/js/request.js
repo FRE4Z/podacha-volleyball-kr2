@@ -1,28 +1,14 @@
 const form = document.querySelector("#training-request");
-const submit = form.querySelector('button[type="submit"]');
-const topic = form.elements.session_focus;
-const status = document.querySelector("#form-status");
-const receipt = document.querySelector("#receipt");
-const skillLabels = { beginner: "Начинающий", intermediate: "Продолжающий" };
-
-topic.addEventListener("input", () => topic.setCustomValidity(""));
+const button = form.querySelector("button");
+const statusMessage = document.querySelector("#form-status");
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (submit.disabled) return;
-
-  topic.value = topic.value.trim();
-  if (!topic.value) {
-    topic.setCustomValidity("Введите тему тренировки.");
-    topic.reportValidity();
-    return;
-  }
 
   const fields = new URLSearchParams(new FormData(form));
-  submit.disabled = true;
-  receipt.hidden = true;
-  status.dataset.state = "pending";
-  status.textContent = "Отправляем заявку…";
+  button.disabled = true;
+  statusMessage.hidden = false;
+  statusMessage.textContent = "Отправляем заявку…";
 
   try {
     const response = await fetch(form.action, {
@@ -30,27 +16,18 @@ form.addEventListener("submit", async (event) => {
       body: fields,
       signal: AbortSignal.timeout(15000),
     });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (!response.ok) throw new Error("Сервер отклонил запрос");
 
-    const payload = await response.json();
-    const received = Object.fromEntries([...fields.keys()].map((key) => [key, payload.form?.[key]?.[0]]));
-    for (const [key, value] of fields) {
-      if (received[key] !== value) throw new Error("The server did not confirm the submitted values.");
-    }
+    const result = await response.json();
+    const topic = result.form.session_focus[0];
+    const participants = result.form.participants[0];
+    const level = result.form.skill_level[0] === "beginner" ? "начинающий" : "продолжающий";
 
-    received.skill_level = skillLabels[received.skill_level];
-    for (const cell of receipt.querySelectorAll("[data-receipt]")) {
-      cell.textContent = received[cell.dataset.receipt];
-    }
-
-    receipt.hidden = false;
-    status.dataset.state = "success";
-    status.textContent = "Сервер подтвердил получение заявки.";
+    statusMessage.textContent = `Сервер получил заявку. Тема — «${topic}», участников — ${participants}, уровень — ${level}.`;
   } catch (error) {
-    status.dataset.state = "error";
-    status.textContent = "Сервер не подтвердил получение. Проверьте соединение и попробуйте ещё раз.";
+    statusMessage.textContent = "Не удалось отправить заявку. Попробуйте ещё раз.";
     console.error(error);
   } finally {
-    submit.disabled = false;
+    button.disabled = false;
   }
 });
