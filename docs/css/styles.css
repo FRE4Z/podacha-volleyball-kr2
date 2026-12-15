@@ -4,15 +4,15 @@
 }
 
 html {
-  background-color: #eef1f5;
+  background-color: #eef5ef;
 }
 
 body {
   max-width: 960px;
   margin: 20px auto;
   background-color: white;
-  border: 1px solid #ccd5e0;
-  color: #24292f;
+  border: 1px solid #c8d8ce;
+  color: #23312b;
   font: 16px/1.6 Arial, sans-serif;
 }
 
@@ -32,7 +32,7 @@ h1 {
 }
 
 a {
-  color: #16487f;
+  color: #1f604c;
 }
 
 /* Верхнее меню и ссылки внутри страницы */
@@ -49,7 +49,7 @@ a {
   flex-wrap: wrap;
   gap: 4px;
   padding: 6px 12px;
-  background-color: #203854;
+  background-color: #214d40;
 }
 
 .site-nav a {
@@ -60,7 +60,7 @@ a {
 
 .site-nav a[aria-current="page"] {
   background-color: white;
-  color: #203854;
+  color: #214d40;
   font-weight: bold;
 }
 
@@ -77,7 +77,7 @@ a {
 
 main section + section {
   margin-top: 24px;
-  border-top: 1px solid #ccd5e0;
+  border-top: 1px solid #c8d8ce;
 }
 
 .page-photo {
@@ -88,8 +88,8 @@ main section + section {
 }
 
 footer {
-  background-color: #f5f7fa;
-  border-top: 1px solid #ccd5e0;
+  background-color: #f3f8f4;
+  border-top: 1px solid #c8d8ce;
 }
 
 /* Карточки упражнений и сведения об авторе */
@@ -103,7 +103,7 @@ footer {
 .exercise,
 .person {
   padding: 12px;
-  border: 1px solid #ccd5e0;
+  border: 1px solid #c8d8ce;
 }
 
 .exercise h3,
@@ -147,12 +147,12 @@ form > input {
   width: 100%;
   margin-bottom: 12px;
   padding: 6px;
-  border: 1px solid #8291a3;
+  border: 1px solid #6b887b;
 }
 
 fieldset {
   margin: 0 0 12px;
-  border: 1px solid #8291a3;
+  border: 1px solid #6b887b;
 }
 
 fieldset label {
@@ -161,8 +161,8 @@ fieldset label {
 
 button {
   padding: 7px 12px;
-  border: 1px solid #203854;
-  background-color: #203854;
+  border: 1px solid #214d40;
+  background-color: #214d40;
   color: white;
   cursor: pointer;
 }
