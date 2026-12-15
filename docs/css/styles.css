@@ -49,7 +49,7 @@ a {
   flex-wrap: wrap;
   gap: 4px;
   padding: 6px 12px;
-  background-color: #214d40;
+  background-color: #8a3548;
 }
 
 .site-nav a {
@@ -60,7 +60,7 @@ a {
 
 .site-nav a[aria-current="page"] {
   background-color: white;
-  color: #214d40;
+  color: #8a3548;
   font-weight: bold;
 }
 
