@@ -8,8 +8,7 @@
     "role": "Студент НИУ ВШЭ",
     "name": "Гаврилов Сергей Андреевич",
     "email": "sagavrilov@edu.hse.ru",
-    "image": "images/ball.png",
-    "imageAlt": "Волейбольный мяч",
+    "image": "images/student.png",
     "works": [
       { "label": "Контрольная работа № 1", "href": "kr-1/index.html" },
       { "label": "Контрольная работа № 2", "href": "index.html" }
